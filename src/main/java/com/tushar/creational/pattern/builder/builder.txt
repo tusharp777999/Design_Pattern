@@ -1,0 +1,37 @@
+When to problem we face?
+1.Constructor Overloading:
+Suppose if you have class which contains more fields (Example 10 plus fields.)
+
+public class Employee {
+    int id;
+    String name;
+    int age;
+    String gender;
+    String qualification;
+    String currentAddress;
+    String permanentAddress;
+    double salary;
+    ...
+
+    Employee(int id, ...){
+        this.id = id;
+        ...
+    }
+}
+
+If we want to create object for Employee class it has several fields and the constructor contains all the
+fields. We need to provide all the values even if you don't want to provide. Otherwise,
+create another constructor with needed fields. We need many combinations of constructors here with constructor
+overloading problem will occur.
+
+2.Mutable:
+Here if we have Setter and Getter then our class will not be Mutable.
+
+There are multiple builder pattern:
+1.Classic GoF Builder Pattern (Explain in interview)
+2.Fluent Builder Pattern (or this you can explain)
+3.Lombok @Builder
+4.Generic and Staged Builder
+5.Staged Builder Pattern
+6.Generic / Recursive Builder Pattern
+7.Builder with Director

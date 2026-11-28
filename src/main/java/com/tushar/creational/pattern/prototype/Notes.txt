@@ -1,0 +1,13 @@
+What problem it solves?
+This pattern is used when we want many objects.
+Because object creation is very costly thing.
+It creates the object using clone(Copying the object).
+The original object and the cloned object are not pointing to the same object they both are different object.
+
+Here the concept comes Shallow copy and Deep copy as well:
+Shallow Copy:
+Wait! Why is the last result true?
+Because both Student objects are pointing to the SAME Address object.
+This is called Shallow Copy.
+A. Shallow Copy
+Shallow copy creates a new top-level object, but referenced objects inside it are shared.
