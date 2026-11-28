@@ -1,0 +1,33 @@
+Structural Pattern:
+It deals with how classes and objects are connected to each other.
+In simple words, this help us to organize classes and objects to build larger structure.
+
+Types of Structural Design Patterns:(ABCDF2P)
+1.Adaptor Design Pattern: The Adapter Design Pattern is a structural design pattern that allows two incompatible interfaces to work together.
+
+       EXISTING CODE              ADAPTER             3RD PARTY
+                                                        LIBRARY
+    +----------------+        +-------------+       +----------------+
+    |                |        |             |       |                |
+    |  Existing      | <----> |   ADAPTER   | <----> |  3rd Party     |
+    |  Code          |        |             |       |  Library       |
+    |                |        |             |       |                |
+    +----------------+        +-------------+       +----------------+
+
+Example:
++----------------------+       +----------------------+       +--------------------------+
+|        Client        | ----> |     MediaAdapter     | ----> |   AdvancedMediaPlayer    |
++----------------------+       +----------------------+       +--------------------------+
+|                      |       |                      |       |                          |
+| Calls play()         |       | Converts play() into |       | Executes playMp4()       |
+|                      |       | playMp4()            |       |                          |
+| play("mp4",          |       |                      |       |                          |
+|      "movie.mp4")    |       |                      |       |                          |
++----------------------+       +----------------------+       +--------------------------+
+
+2.Bridge Design Pattern.
+3.Composite Design Pattern.
+4.Decorator Design Pattern.
+5.Facade Design Pattern.
+6.Flyweight Design Pattern.
+7.Proxy Design Pattern.
