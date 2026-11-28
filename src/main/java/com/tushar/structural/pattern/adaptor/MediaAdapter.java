@@ -1,4 +1,4 @@
-package com.tushar.behavioral.pattern.adaptor;
+package com.tushar.structural.pattern.adaptor;
 
 //The adapter connects these two incompatible interfaces.
 public class MediaAdapter implements MediaPlayer {

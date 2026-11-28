@@ -1,4 +1,4 @@
-package com.tushar.behavioral.pattern.adaptor;
+package com.tushar.structural.pattern.adaptor;
 
 //Our application understands only this interface.
 public interface MediaPlayer {

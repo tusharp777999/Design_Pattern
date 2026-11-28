@@ -1,4 +1,4 @@
-package com.tushar.behavioral.pattern.adaptor;
+package com.tushar.structural.pattern.adaptor;
 
 public class AdaptorTest {
 
