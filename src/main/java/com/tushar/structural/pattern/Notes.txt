@@ -291,4 +291,45 @@ For example:
 - Y position
 This data should be passed from outside when needed.
 
-7.Proxy Design Pattern.
+7.Proxy Design Pattern:Proxy Design Pattern provides a substitute or placeholder for another object to control access to the original object.
+In simple words:Proxy means a middleman between the client and the actual object.
+
+First, understand the problem
+Imagine you have a bank account.
+You want to withdraw money from your account.
+Should anyone be allowed to directly access your bank account?
+
+Obviously not!
+
+Before allowing access, the bank should perform some checks:
+1. Is the user authenticated?
+2. Does the user have permission?
+3. Is the account active?
+Only after these checks should the bank allow access to the actual account.
+Now imagine a class called BankAccount.
+Instead of allowing the client to directly access BankAccount, we introduce another class called BankAccountProxy.
+The client communicates with the Proxy, and the Proxy communicates with the actual BankAccount.
+The Proxy controls access to the real object.
+This is the main idea behind the Proxy Design Pattern.
+
+Real-world examples
+---------------------------------------------------
+Example	            Proxy responsibility
+---------------------------------------------------
+Bank account	    Authentication and authorization
+Internet proxy	    Controls internet access
+Image loading	    Loads image only when required
+Security system	    Checks user permissions
+Caching system	    Returns cached data
+Remote service	    Provides access to a remote object
+
+Types of Proxy
+There are several common types of Proxy.
+--------------------------------------------------------------------
+Type	            Purpose
+--------------------------------------------------------------------
+Protection Proxy	Controls access based on permissions
+Virtual Proxy	    Delays expensive object creation
+Caching Proxy	    Stores results for reuse
+Remote Proxy	    Represents an object in another location or system
+Logging Proxy	    Records requests and operations
