@@ -189,7 +189,44 @@ children.add(new Folder(...));
 One list can store both individual objects and groups of objects.
 That's the beauty of Composite Pattern!
 
-4.Decorator Design Pattern.
+4.Decorator Design Pattern:Decorator Design Pattern allows us to add new functionality to an existing object without changing its original class.
+
+       << ABSTRACT >>                                      << ABSTRACT >>
++--------------------------+                       +--------------------------+
+|       ICharacter         |<----------------------|        Decorator         |
++--------------------------+       HAS-A           +--------------------------+
+|      getAbilities()      |                       | - ICharacter ch          |
++--------------------------+<----------------------| + getAbilities()         |
+          ^                         IS-A           +--------------------------+
+          | IS-A                                               ^
+          |                                                    | IS-A
+    +-----------+                  +---------------------------+---------------------------+
+    |   Mario   |                  |                           |                           |
+    +-----------+          +------------------+       +------------------+       +------------------+
+    |getAbilities()|        |   HeightUpDec    |       |   GunPowerDec    |       |   StarPowerDec   |
+    +-----------+          +------------------+       +------------------+       +------------------+
+                           | ICharacter ch    |       | ICharacter ch    |       | ICharacter ch    |
+                           | getAbilities()   |       | getAbilities()   |       | getAbilities()   |
+                           +------------------+       +------------------+       +------------------+
+
+Example:
+
+       ┌───────────────┐
+       │               │
+       │     Text      │◄──────────────────────────────┐
+       │               │                               │
+       └───────────────┘                               │
+                ▲                                      │
+                │                                      │
+                │                                      │
+          ┌───────────┐                       ┌───────────────┐
+          │           │                       │               │
+          │   Bold    │                       │    Italics    │
+          │           │                       │               │
+          └───────────┘                       └───────────────┘
+                │                                      │
+                └──────────────────────────────────────┘
+
 5.Facade Design Pattern.
 6.Flyweight Design Pattern.
 7.Proxy Design Pattern.
