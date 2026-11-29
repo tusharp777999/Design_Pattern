@@ -227,6 +227,22 @@ Example:
                 │                                      │
                 └──────────────────────────────────────┘
 
-5.Facade Design Pattern.
+5.Facade Design Pattern: Facade Design Pattern provides a simple interface to interact with a complex system.
+Imagine you want to watch a movie at home.
+
+To watch a movie, you need to:
+1. Turn ON the TV.
+2. Turn ON the sound system.
+3. Turn ON the DVD player.
+4. Select the movie.
+5. Start playing the movie.
+You need to perform multiple steps.
+
+But imagine you have one button called Watch Movie.
+
+When you press that button, all the above operations happen automatically.
+
+That's the Facade Design Pattern!
+
 6.Flyweight Design Pattern.
 7.Proxy Design Pattern.
