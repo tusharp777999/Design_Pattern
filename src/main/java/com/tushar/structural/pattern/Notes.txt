@@ -244,5 +244,51 @@ When you press that button, all the above operations happen automatically.
 
 That's the Facade Design Pattern!
 
-6.Flyweight Design Pattern.
+6.Flyweight Design Pattern:To reduce memory consumption by sharing common data between multiple objects instead of creating separate objects containing duplicate data.
+In simple words:Create one object and reuse it wherever possible.
+
+First, understand the problem
+Imagine you are developing a game.
+In this game, you have to display 10,000 trees in a forest.
+Every tree has some properties:
+- Tree name
+- Tree color
+- Tree texture
+- Tree position (x, y)
+- Tree height
+Suppose you create a separate Tree object for every tree.
+Tree t1 = new Tree("Oak", "Green", "OakTexture", 10, 20);
+Tree t2 = new Tree("Oak", "Green", "OakTexture", 30, 40);
+Tree t3 = new Tree("Oak", "Green", "OakTexture", 50, 60);
+
+What's the problem?
+Look carefully.
+Every tree has:
+- Same name: Oak
+- Same color: Green
+- Same texture: OakTexture
+Only the position is different!
+So, we are unnecessarily creating thousands of objects containing the same data.
+
+Solution: Instead of creating 10,000 objects, create one shared object for common properties and reuse it.
+This is the main idea behind the Flyweight Design Pattern.
+
+Two important concepts in Flyweight
+Before writing code, understand these two terms.
+
+A. Intrinsic State
+Intrinsic state means data that is common and does not change between objects.
+For example, for a tree:
+- Tree name
+- Tree color
+- Tree texture
+This data can be shared.
+
+B. Extrinsic State
+Extrinsic state means data that is different for each object or depends on its context.
+For example:
+- X position
+- Y position
+This data should be passed from outside when needed.
+
 7.Proxy Design Pattern.
