@@ -25,8 +25,170 @@ Example:
 |      "movie.mp4")    |       |                      |       |                          |
 +----------------------+       +----------------------+       +--------------------------+
 
-2.Bridge Design Pattern.
-3.Composite Design Pattern.
+2.Bridge Design Pattern: It decouples an abstraction from its implementations, so that both can vary independently.
+Note: Strategy Design Pattern also looks similar to Bridge Design Pattern.
+Problem: If we have class CAR TYPES and we have class ENGINE every CAR TYPES if we pair with every ENGINE it created
+huge number of classes.
+Example:
+Sedan->Petrol   Hatchback->Petrol   SUV->Petrol
+Sedan->Diesel   Hatchback->Diesel   SUV->Diesel
+Sedan->Electric Hatchback->Electric SUV->Electric
+
+If you add new CAR TYPES or ENGINE. It creates again number of classes which breaks the SOLID principles.
+This problem is called Class Exploit. To solve this problem we have Bridge Design Pattern.
+
++----------------------+             +----------------------+
+|      CAR TYPES       |             |        ENGINE        |
++----------------------+             +----------------------+
+|                      |             |                      |
+|  1. Sedan            | ----------> |  1. Petrol           |
+|                      | ----------> |  2. Diesel           |
+|  2. Hatchback        | ----------> |  3. Electric         |
+|                      |             |                      |
+|  3. SUV              | ----------> |                      |
+|                      |             |                      |
++----------------------+             +----------------------+
+
+       m                                      n
+
+                 Total Classes = m * n
+
+Solution:
+HLP:High Level Part.(Standard way to call this is Abstraction).
+LLP:Low Level Part.(Standard way to call this is Implementation).
+
+       HLP (Abstraction)                         LLP (Implementation)
+              |                                          |
+              v                                          v
+    +----------------------+                 +----------------------+
+    |         Car          |                 |        Engine        |
+    +----------------------+                 +----------------------+
+    | - Engine engine      |---------------->|                      |
+    | + drive()            |     HAS-A       | + start()            |
+    +----------------------+                 +----------------------+
+              ^                                          ^
+              |                                          |
+       +------+------+------+                     +-----+------+
+       |      |       |                           |     |      |
+       |      |       |                           |     |      |
+   +-------+ +--------+ +-----------+          +----------+ +--------+ +--------+
+   |  SUV  | | Sedan  | | Hatchback |          | Electric | | Petrol | | Diesel |
+   +-------+ +--------+ +-----------+          +----------+ +--------+ +--------+
+   |drive()| |drive() | | drive()   |          | start()  | | start()| | start()|
+   +-------+ +--------+ +-----------+          +----------+ +--------+ +--------+
+
+3.Composite Design Pattern: Composite is a structural design pattern that allows us to treat individual objects and groups of objects uniformly.
+A folder can contain:
+- Files.
+- Other folders.
+A file cannot contain another file or folder.
+But both files and folders are treated as filesystem items.
+For example:
+                 Root Folder
+                      |
+          -------------------------
+          |                       |
+       File1.txt              Documents
+                                  |
+                          ----------------
+                          |              |
+                       File2.txt      Images
+                                          |
+                                       Photo.jpg
+
+Suppose you want to calculate the total size of the root folder.
+You should get:
+Root Folder Size = File1.txt + File2.txt + Photo.jpg
+
+You don't want to write different calculation logic for every folder structure.
+You want to call:
+root.getSize();
+
+And it should calculate everything automatically.This is the Composite Design Pattern.
+
+Problem statement:
+We need to develop a file management system.
+Our system contains two types of objects:
+1. File – stores a file name and its size.
+2. Folder – stores multiple files and other folders.
+We need to perform the following operations:
+- Display file names.
+- Display folder names.
+- Calculate individual file sizes.
+- Calculate the total size of a folder, including its nested folders.
+What problem will we face?
+Without Composite Design Pattern, we may write separate logic for files and folders.
+
+For example:
+class FileItem {
+
+    String name;
+    int size;
+
+    public int getSize() {
+        return size;
+    }
+}
+
+//For folders:
+class Folder {
+
+    List<FileItem> files;
+
+    public int getTotalSize() {
+
+        int total = 0;
+
+        for (FileItem file : files) {
+            total += file.getSize();
+        }
+
+        return total;
+    }
+}
+
+This works only for folders containing files.
+But what happens if a folder contains another folder?
+We need to write additional logic to calculate nested folder sizes.
+And what happens if a folder contains another folder, which contains another folder?
+Our code becomes complicated.
+
+Main problem:
+We are treating files and folders differently, even though both are filesystem items.
+We need a common interface so that we can treat individual objects and groups of objects uniformly.
+That's where Composite Design Pattern comes into the picture.
+
+Solution Using Composite Design Pattern:
+The solution is very simple.
+Instead of creating separate operations for File and Folder, we create one common interface.
+Let's call it:
+FileSystemComponent
+Both File and Folder will implement this interface.
+
+There are three important terms you must understand:
+Term      |  Meaning	      | Our example
+---------------------------------------------------
+Component | Common interface  | FileSystemComponent
+Leaf	  | Individual object | File
+Composite |	Group of objects  | Folder
+
+How will it work?
+- File implements the common interface.
+- Folder also implements the common interface.
+- Folder contains a list of FileSystemComponent objects.
+- This means a folder can contain both files and other folders.
+
+The most important line is:
+List<FileSystemComponent> children;
+
+Why?
+Because this list can contain:
+children.add(new FileItem(...));
+children.add(new Folder(...));
+
+One list can store both individual objects and groups of objects.
+That's the beauty of Composite Pattern!
+
 4.Decorator Design Pattern.
 5.Facade Design Pattern.
 6.Flyweight Design Pattern.
